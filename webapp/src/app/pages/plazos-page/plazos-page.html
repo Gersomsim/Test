@@ -1,0 +1,19 @@
+<app-form-plazo (filters)="onFilters($event)" />
+
+<div class="mt-4">
+  {{ plazos().length }} Plazos disponibles
+
+
+  <ul role="list" class="divide-y divide-gray-100 dark:divide-white/5">
+    @for (plazo of plazos(); track $index) {
+      <li class="flex justify-between gap-x-6 py-2">
+        <div class="flex min-w-0 gap-x-4">
+          <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end">
+            <p class="text-sm/6 text-gray-900 dark:text-white">  {{ plazo.plazo }}</p>
+          </div>
+        </div>
+      </li>
+    }
+
+  </ul>
+</div>

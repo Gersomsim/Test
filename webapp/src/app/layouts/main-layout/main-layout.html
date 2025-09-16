@@ -1,0 +1,28 @@
+<div class="min-h-full">
+  <nav class="border-b border-gray-200 bg-white dark:border-white/10 dark:bg-gray-900">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 justify-between">
+        <div class="flex">
+          <div class="flex shrink-0 items-center">
+            <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company" class="h-8 w-auto dark:hidden" />
+            <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="Your Company" class="h-8 w-auto not-dark:hidden" />
+          </div>
+          <div class="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8 items-center">
+            @for (item of mainMenu; track item.name) {
+              <app-nav-link [link]="item.link">{{ item.name }}</app-nav-link>
+            }
+          </div>
+        </div>
+      </div>
+    </div>    
+  </nav>
+
+  <div class="py-10">
+    <main>
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
+

@@ -1,0 +1,45 @@
+<form class="bg-gray-100 rounded-lg p-6 shadow" [formGroup]="form" (ngSubmit)="enviar()">
+  <h2 class="text-2xl font-bold mb-6">Filtros</h2>
+  <div class="grid grid-cols-2 gap-3">
+    <div>
+      <div class="mb-2">
+        <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Canal</label>
+        <input 
+          formControlName="idCanal"
+        type="number" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required />
+      </div>
+      <div class="mb-2">
+        <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Pais</label>
+        <input 
+          formControlName="idPais"
+        type="number" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required />
+      </div>
+      <div class="mb-2">
+        <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Promocion</label>
+        <input 
+          formControlName="codigoTipoPromocion"
+        type="number" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required />
+      </div>
+    </div>
+    <div>
+     <div class="mb-2">
+        <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Periodo</label>
+        <input 
+          formControlName="idPeriodo"
+        type="number" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required />
+      </div>
+      <div class="mb-2">
+        <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Codigo Cliente</label>
+        <input 
+          formControlName="codigoTipoCliente"
+        type="text" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required />
+      </div>
+    </div>
+    <div class="mb-2 ">
+      <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-1.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+        Buscar
+      </button>
+    </div>
+  </div>
+
+</form>
