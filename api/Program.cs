@@ -55,7 +55,7 @@ app.MapPost("/plazos", async (
         );
     return (object)new { Errors = errors };
   }
-    var result = await dbContext.Datos.Where(
+  var result = await dbContext.Datos.Where(
       dato => 
       dato.Canal == dto.idCanal
       && dato.Pais == dto.idPais
@@ -63,9 +63,9 @@ app.MapPost("/plazos", async (
       && dato.Cliente == dto.codigoTipoCliente
       && dato.Promocion == dto.codigoTipoPromocion
       ).FirstOrDefaultAsync();
-    if (result == null )
-    {
-    return Results.BadRequest(new { error = "El plazo no existe" });
+  if (result == null )
+  {
+    return new { error = "El plazo no existe" };
   }
   var plazos = result.Plazos.Select(v => new { plazo = v.ToString() }).ToList();
   return plazos;

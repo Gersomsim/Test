@@ -1,16 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Filters;
-
 namespace API.Filters;
 
-/*
-"codigo": Tipo String Obligatorio no null diferente de vacío.
-"mensaje": Tipo String Obligatorio no null diferente de vacío.
-"folio": Tipo String Obligatorio no null diferente de vacío.
-Debe de ser dinámico en todas las peticiones y se genera de la siguiente manera 
-Ejemplo:  "145-fechalarga(yyyyMMddhhmmssffff)"
-“respuesta”: Objeto
-*/
 public class APIResponse<T>
 {
   public string Codigo { get; set; } = string.Empty;
@@ -59,6 +48,13 @@ public class StandardResponseFilter : IEndpointFilter
           Folio = folio,
           Respuesta = null
         }),
+        var obj when HasErrorProperty(obj) => Results.NotFound(new APIResponse<object>
+        {
+            Codigo = "404.CobranzaCredito-Credito-Tasas-Mercadeo-Notificaciones",
+            Mensaje = "Resource not found",
+            Folio = folio,
+            Respuesta = obj
+        }),
         _ => Results.Ok(new APIResponse<object>
         {
           Codigo = "200.CobranzaCredito-Credito-Tasas-Mercadeo-Notificaciones",
@@ -85,6 +81,11 @@ public class StandardResponseFilter : IEndpointFilter
       return Results.BadRequest(errorResponse);
     }
   }
+  private static bool HasErrorProperty(object obj)
+{
+    var properties = obj.GetType().GetProperties();
+    return properties.Any(p => p.Name.Equals("error", StringComparison.OrdinalIgnoreCase));
+}
 }
   
 
